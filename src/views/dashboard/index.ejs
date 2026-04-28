@@ -1,0 +1,63 @@
+<section class="section-header">
+  <h1>Bang dieu khien</h1>
+  <div class="stats-grid">
+    <article><strong><%= stats.productCount %></strong><span>San pham</span></article>
+    <article><strong><%= stats.importCount %></strong><span>Phieu nhap</span></article>
+    <article><strong><%= stats.exportCount %></strong><span>Phieu xuat</span></article>
+    <article><strong><%= stats.userCount %></strong><span>Nguoi dung</span></article>
+  </div>
+</section>
+
+<section class="grid-2">
+  <article>
+    <h2>Canh bao ton kho thap</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>San pham</th>
+          <th>Kho</th>
+          <th>Bien the thap nhat</th>
+          <th>Ton</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% lowStockProducts.forEach((item) => { %>
+          <tr>
+            <td><%= item.name %></td>
+            <td><%= item.warehouse?.name || '' %></td>
+            <td><%= item.lowestVariantStock %></td>
+            <td><%= item.quantityInStock %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </article>
+
+  <article>
+    <h2>Bien dong kho gan day</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Ma tham chieu</th>
+          <th>San pham</th>
+          <th>SKU con</th>
+          <th>Size</th>
+          <th>Loai</th>
+          <th>SL</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% latestLogs.forEach((log) => { %>
+          <tr>
+            <td><%= log.referenceCode %></td>
+            <td><%= log.product?.name || '' %></td>
+            <td><%= log.variantSku %></td>
+            <td><%= log.size %></td>
+            <td><%= log.actionType %></td>
+            <td><%= log.quantity %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </article>
+</section>

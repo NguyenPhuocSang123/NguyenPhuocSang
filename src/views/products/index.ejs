@@ -1,0 +1,62 @@
+<section class="page-header">
+  <div>
+    <h1>Danh sach san pham</h1>
+    <p>Quan ly thong tin thanh pham, ton kho va vi tri luu tru.</p>
+  </div>
+  <a href="/products/new" role="button">Them san pham</a>
+</section>
+
+<form method="get" action="/products" class="inline-form">
+  <input type="text" name="keyword" value="<%= keyword %>" placeholder="Tim theo ten, SKU, nhom, thuong hieu" />
+  <button type="submit">Tim kiem</button>
+</form>
+
+<table>
+  <thead>
+    <tr>
+      <th>SKU</th>
+      <th>Anh</th>
+      <th>Ten san pham</th>
+      <th>Thuong hieu</th>
+      <th>Mau/Size</th>
+      <th>Gioi tinh</th>
+      <th>Chat lieu</th>
+      <th>Mua vu</th>
+      <th>Gia ban</th>
+      <th>Don vi</th>
+      <th>Kho</th>
+      <th>Ton kho</th>
+      <th>Thao tac</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% products.forEach((product) => { %>
+      <tr>
+        <td><%= product.sku %></td>
+        <td>
+          <% if (product.imageUrl) { %>
+            <img src="<%= product.imageUrl %>" alt="<%= product.name %>" class="product-thumb" />
+          <% } %>
+        </td>
+        <td><a href="/products/<%= product._id %>"><%= product.name %></a></td>
+        <td><%= product.brand || '' %></td>
+        <td><%= product.color || '' %> <%= product.size ? `/ ${product.size}` : '' %><br /><small><%= (product.variants || []).map((item) => `${item.sku}: ${item.quantity}`).join(', ') %></small></td>
+        <td><%= product.gender || '' %></td>
+        <td><%= product.material || '' %></td>
+        <td><%= product.season || '' %></td>
+        <td><%= Number(product.price || 0).toLocaleString('vi-VN') %></td>
+        <td><%= product.unit %></td>
+        <td><%= product.warehouse?.name || '' %></td>
+        <td><%= product.quantityInStock %></td>
+        <td>
+          <div class="actions">
+            <a href="/products/<%= product._id %>/edit">Sua</a>
+            <form method="post" action="/products/<%= product._id %>?_method=DELETE">
+              <button type="submit" class="link danger">Xoa</button>
+            </form>
+          </div>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>

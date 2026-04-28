@@ -1,0 +1,63 @@
+<section class="section-header">
+  <h1>Bao cao tong hop</h1>
+  <div class="stats-grid">
+    <article><strong><%= dailyImports %></strong><span>Nhap trong ngay</span></article>
+    <article><strong><%= monthlyImports %></strong><span>Nhap trong thang</span></article>
+    <article><strong><%= dailyExports %></strong><span>Xuat trong ngay</span></article>
+    <article><strong><%= monthlyExports %></strong><span>Xuat trong thang</span></article>
+  </div>
+</section>
+
+<section class="grid-2">
+  <article>
+    <h2>Ton kho hien tai</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>San pham</th>
+          <th>Kho</th>
+          <th>Ton theo bien the</th>
+          <th>Ton</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% inventory.forEach((item) => { %>
+          <tr>
+            <td><%= item.name %></td>
+            <td><%= item.warehouse?.name || '' %></td>
+            <td><%= item.variantSummary %></td>
+            <td><%= item.quantityInStock %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </article>
+
+  <article>
+    <h2>Nhat ky bien dong</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Ma</th>
+          <th>Loai</th>
+          <th>San pham</th>
+          <th>SKU con</th>
+          <th>Size</th>
+          <th>SL truoc/sau</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% latestLogs.forEach((log) => { %>
+          <tr>
+            <td><%= log.referenceCode %></td>
+            <td><%= log.actionType %></td>
+            <td><%= log.product?.name || '' %></td>
+            <td><%= log.variantSku %></td>
+            <td><%= log.size %></td>
+            <td><%= log.quantityBefore %> -> <%= log.quantityAfter %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </article>
+</section>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %> | Warehouse Management</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="<%= currentUser ? 'app-shell' : (currentPath === '/login' ? 'login-shell' : '') %>">
+    <% if (currentUser) { %>
+      <aside class="sidebar">
+        <div>
+          <h3>Warehouse</h3>
+          <p><%= currentUser.fullName %> (<%= currentUser.role %>)</p>
+        </div>
+        <nav>
+          <a href="/dashboard">Tong quan</a>
+          <a href="/products">San pham</a>
+          <a href="/imports">Nhap kho</a>
+          <a href="/exports">Xuat kho</a>
+          <a href="/reports">Bao cao</a>
+          <% if (currentUser.role === 'admin' || currentUser.role === 'manager') { %>
+            <a href="/users">Nguoi dung</a>
+          <% } %>
+        </nav>
+        <form method="post" action="/logout">
+          <button type="submit" class="secondary">Dang xuat</button>
+        </form>
+      </aside>
+    <% } %>
+    <main class="<%= currentUser ? 'content with-sidebar' : (currentPath === '/login' ? 'content login-page' : 'content centered') %>">
+      <% if (successMessage) { %>
+        <article class="message success"><%= successMessage %></article>
+      <% } %>
+      <% if (errorMessage) { %>
+        <article class="message error"><%= errorMessage %></article>
+      <% } %>
+      <%- body %>
+    </main>
+  </body>
+  </html>

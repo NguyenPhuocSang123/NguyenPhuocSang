@@ -1,0 +1,36 @@
+<section class="page-header">
+  <div>
+    <h1>Lich su nhap kho</h1>
+    <p>Theo doi cac phieu nhap va nguoi thuc hien.</p>
+  </div>
+  <a href="/imports/new" role="button">Tao phieu nhap</a>
+</section>
+
+<table>
+  <thead>
+    <tr>
+      <th>Ma phieu</th>
+      <th>San pham</th>
+      <th>Kho</th>
+      <th>SKU con</th>
+      <th>Size</th>
+      <th>So luong</th>
+      <th>Ngay nhap</th>
+      <th>Nguoi thuc hien</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% receipts.forEach((receipt) => { %>
+      <tr>
+        <td><%= receipt.receiptCode %></td>
+        <td><%= receipt.product?.name || '' %></td>
+        <td><%= receipt.warehouse?.name || '' %></td>
+        <td><%= receipt.variantSku %></td>
+        <td><%= receipt.size %></td>
+        <td><%= receipt.quantity %></td>
+        <td><%= new Date(receipt.importDate).toLocaleDateString('vi-VN') %></td>
+        <td><%= receipt.performedBy?.fullName || '' %></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>

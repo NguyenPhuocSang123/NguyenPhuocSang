@@ -1,0 +1,104 @@
+<section class="page-header">
+  <div>
+    <h1><%= product.name %></h1>
+    <p><%= product.brand || '' %> - <%= product.category || '' %> - SKU goc: <code><%= product.sku %></code></p>
+  </div>
+  <a href="/products/<%= product._id %>/edit" role="button">Sua san pham</a>
+</section>
+
+<section class="product-detail-grid">
+  <article class="card">
+    <h2>Hinh anh</h2>
+    <% if (product.imageUrl) { %>
+      <img src="<%= product.imageUrl %>" alt="<%= product.name %>" class="product-hero lightbox-trigger" />
+    <% } %>
+    <% if (product.galleryImages?.length) { %>
+      <div class="gallery-grid">
+        <% product.galleryImages.forEach((image) => { %>
+          <img src="<%= image %>" alt="<%= product.name %>" class="gallery-thumb lightbox-trigger" />
+        <% }) %>
+      </div>
+    <% } %>
+  </article>
+
+  <article class="card">
+    <h2>Thong tin san pham</h2>
+    <table>
+      <tbody>
+        <tr><th>Thuong hieu</th><td><%= product.brand || '' %></td></tr>
+        <tr><th>Mau sac</th><td><%= product.color || '' %></td></tr>
+        <tr><th>Gioi tinh</th><td><%= product.gender || '' %></td></tr>
+        <tr><th>Chat lieu</th><td><%= product.material || '' %></td></tr>
+        <tr><th>Mua vu</th><td><%= product.season || '' %></td></tr>
+        <tr><th>Gia ban</th><td><%= Number(product.price || 0).toLocaleString('vi-VN') %></td></tr>
+        <tr><th>Kho</th><td><%= product.warehouse?.name || '' %></td></tr>
+        <tr><th>Tong ton</th><td><%= product.quantityInStock %></td></tr>
+      </tbody>
+    </table>
+    <p><%= product.description || '' %></p>
+  </article>
+</section>
+
+<section class="card">
+  <h2>Bien the</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>SKU con</th>
+        <th>Size</th>
+        <th>Ton kho</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% (product.variants || []).forEach((variant) => { %>
+        <tr>
+          <td><code><%= variant.sku %></code></td>
+          <td><%= variant.size %></td>
+          <td><%= variant.quantity %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</section>
+
+<div class="lightbox" id="product-lightbox" hidden>
+  <button type="button" class="lightbox-close" aria-label="Dong anh">x</button>
+  <img src="" alt="Anh phong to" class="lightbox-image" />
+</div>
+
+<script>
+  (() => {
+    const lightbox = document.getElementById("product-lightbox");
+    const lightboxImage = lightbox?.querySelector(".lightbox-image");
+    const closeButton = lightbox?.querySelector(".lightbox-close");
+    const triggers = document.querySelectorAll(".lightbox-trigger");
+
+    if (!lightbox || !lightboxImage || !closeButton || !triggers.length) {
+      return;
+    }
+
+    function closeLightbox() {
+      lightbox.hidden = true;
+      lightboxImage.src = "";
+    }
+
+    triggers.forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        lightboxImage.src = trigger.src;
+        lightbox.hidden = false;
+      });
+    });
+
+    closeButton.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) {
+        closeLightbox();
+      }
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !lightbox.hidden) {
+        closeLightbox();
+      }
+    });
+  })();
+</script>

@@ -1,0 +1,37 @@
+<section class="card">
+  <h1><%= title %></h1>
+  <form method="post" action="<%= formAction %>">
+    <div class="grid-2">
+      <label>
+        Ho ten
+        <input type="text" name="fullName" value="<%= user.fullName || '' %>" required />
+      </label>
+      <label>
+        Ten dang nhap
+        <input type="text" name="username" value="<%= user.username || '' %>" required />
+      </label>
+      <label>
+        Mat khau
+        <input type="password" name="password" <%= user._id ? '' : 'required' %> />
+      </label>
+      <label>
+        Vai tro
+        <select name="role" required>
+          <% availableRoles.forEach((role) => { %>
+            <option value="<%= role %>" <%= user.role === role ? 'selected' : '' %>><%= role %></option>
+          <% }) %>
+        </select>
+      </label>
+      <% if (user._id) { %>
+        <label>
+          Trang thai
+          <select name="isActive">
+            <option value="true" <%= user.isActive ? 'selected' : '' %>>Hoat dong</option>
+            <option value="false" <%= !user.isActive ? 'selected' : '' %>>Tam khoa</option>
+          </select>
+        </label>
+      <% } %>
+    </div>
+    <button type="submit"><%= submitLabel %></button>
+  </form>
+</section>

@@ -1,0 +1,30 @@
+<section class="page-header">
+  <div>
+    <h1>Danh sach nguoi dung</h1>
+    <p>Quan ly tai khoan va phan quyen su dung he thong.</p>
+  </div>
+  <a href="/users/new" role="button">Them tai khoan</a>
+</section>
+
+<table>
+  <thead>
+    <tr>
+      <th>Ho ten</th>
+      <th>Tai khoan</th>
+      <th>Vai tro</th>
+      <th>Trang thai</th>
+      <th>Thao tac</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% users.forEach((user) => { %>
+      <tr>
+        <td><%= user.fullName %></td>
+        <td><%= user.username %></td>
+        <td><%= user.role %></td>
+        <td><%= user.isActive ? 'Hoat dong' : 'Tam khoa' %></td>
+        <td><a href="/users/<%= user._id %>/edit">Sua</a></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>

@@ -1,0 +1,29 @@
+<section class="card">
+  <h1><%= title %></h1>
+  <form method="post" action="/imports">
+    <div class="grid-2">
+      <label>
+        Bien the san pham
+        <select name="productVariant" required>
+          <option value="">Chon san pham</option>
+          <% variantOptions.forEach((item) => { %>
+            <option value="<%= item.productId %>|<%= item.variantSku %>"><%= item.label %></option>
+          <% }) %>
+        </select>
+      </label>
+      <label>
+        So luong nhap
+        <input type="number" min="1" name="quantity" required />
+      </label>
+      <label>
+        Ngay nhap
+        <input type="date" name="importDate" required />
+      </label>
+    </div>
+    <label>
+      Ghi chu
+      <textarea name="note"></textarea>
+    </label>
+    <button type="submit">Luu phieu nhap</button>
+  </form>
+</section>

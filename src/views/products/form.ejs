@@ -1,0 +1,87 @@
+<section class="card">
+  <h1><%= title %></h1>
+  <form method="post" action="<%= formAction %>" enctype="multipart/form-data">
+    <div class="grid-2">
+      <label>
+        Ma SKU
+        <input type="text" name="sku" value="<%= product.sku || '' %>" required />
+      </label>
+      <label>
+        Ten san pham
+        <input type="text" name="name" value="<%= product.name || '' %>" required />
+      </label>
+      <label>
+        Don vi tinh
+        <input type="text" name="unit" value="<%= product.unit || '' %>" required />
+      </label>
+      <label>
+        Nhom hang
+        <input type="text" name="category" value="<%= product.category || '' %>" />
+      </label>
+      <label>
+        Thuong hieu
+        <input type="text" name="brand" value="<%= product.brand || '' %>" />
+      </label>
+      <label>
+        Mau sac
+        <input type="text" name="color" value="<%= product.color || '' %>" />
+      </label>
+      <label>
+        Size
+        <input type="text" name="size" value="<%= product.size || '' %>" placeholder="Tu dong tinh tu bien the" readonly />
+      </label>
+      <label>
+        Gioi tinh
+        <input type="text" name="gender" value="<%= product.gender || '' %>" placeholder="Nam, Nu, Unisex" />
+      </label>
+      <label>
+        Chat lieu
+        <input type="text" name="material" value="<%= product.material || '' %>" />
+      </label>
+      <label>
+        Mua vu
+        <input type="text" name="season" value="<%= product.season || '' %>" />
+      </label>
+      <label>
+        Anh san pham
+        <input type="file" name="image" accept="image/*" />
+        <input type="hidden" name="existingImageUrl" value="<%= product.imageUrl || '' %>" />
+        <% if (product.imageUrl) { %>
+          <img src="<%= product.imageUrl %>" alt="<%= product.name || 'Anh san pham' %>" class="product-thumb large" />
+        <% } %>
+      </label>
+      <label>
+        Anh bo sung
+        <input type="file" name="galleryImages" accept="image/*" multiple />
+      </label>
+      <label>
+        Kho luu tru
+        <select name="warehouse" required>
+          <option value="">Chon kho</option>
+          <% warehouses.forEach((warehouse) => { %>
+            <option value="<%= warehouse._id %>" <%= String(product.warehouse) === String(warehouse._id) ? 'selected' : '' %>><%= warehouse.name %></option>
+          <% }) %>
+        </select>
+      </label>
+      <label>
+        Gia ban
+        <input type="number" min="0" name="price" value="<%= product.price ?? 0 %>" />
+      </label>
+    </div>
+    <label>
+      Bien the size va SKU con
+      <textarea name="variantsText" rows="6" placeholder="39|GIAY-RS-001-39|20&#10;40|GIAY-RS-001-40|30"><%= product.variantsText || '' %></textarea>
+      <small>Moi dong theo dinh dang `size|sku_con|so_luong`.</small>
+    </label>
+    <label>
+      Danh sach anh hien co
+      <textarea name="existingGalleryImages" rows="4" placeholder="Moi dong la mot duong dan anh"><%= product.existingGalleryImagesText || '' %></textarea>
+      <small>Giu, xoa hoac sap xep lai anh bang cach sua danh sach duong dan nay.</small>
+    </label>
+    <label>
+      Mo ta
+      <textarea name="description"><%= product.description || '' %></textarea>
+    </label>
+    <button type="submit"><%= submitLabel %></button>
+  </form>
+</section>
